@@ -1,0 +1,21 @@
+diff --git a/bindings/matrix-sdk-ffi/src/room/mod.rs b/bindings/matrix-sdk-ffi/src/room/mod.rs
+index ad88e73..6f80b2d 100644
+--- a/bindings/matrix-sdk-ffi/src/room/mod.rs
++++ b/bindings/matrix-sdk-ffi/src/room/mod.rs
+@@ -1269,6 +1269,16 @@ impl Room {
+             .into_full_event(self.inner.room_id().to_owned())
+             .into())
+     }
++
++    /// Like `load_or_fetch_event`, but returns the event's JSON as the client
++    /// holds it: decrypted when the event is encrypted. Lets an app read an
++    /// event of a type this crate does not model (a custom type), as
++    /// `TimelineEvent::content` has no payload for those.
++    pub async fn load_or_fetch_event_json(&self, event_id: String) -> Result<String, ClientError> {
++        let event_id = EventId::parse(event_id)?;
++        let timeline_event = self.inner.load_or_fetch_event(&event_id, None).await?;
++        Ok(timeline_event.raw().json().get().to_owned())
++    }
+ }
+ 
+ /// A listener for receiving call decline events in a room.
