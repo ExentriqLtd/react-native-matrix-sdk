@@ -2021,6 +2021,10 @@ interface NativeModuleInterface {
     uniffiSelf: bigint,
     eventId: Uint8Array
   ): bigint;
+  ubrn_uniffi_matrix_sdk_ffi_fn_method_room_load_or_fetch_event_json(
+    uniffiSelf: bigint,
+    eventId: Uint8Array
+  ): bigint;
   ubrn_uniffi_matrix_sdk_ffi_fn_method_room_mark_as_fully_read_unchecked(
     uniffiSelf: bigint,
     eventId: Uint8Array
@@ -3327,6 +3331,7 @@ interface NativeModuleInterface {
   ubrn_uniffi_matrix_sdk_ffi_checksum_method_room_live_locations_observer(): number;
   ubrn_uniffi_matrix_sdk_ffi_checksum_method_room_load_composer_draft(): number;
   ubrn_uniffi_matrix_sdk_ffi_checksum_method_room_load_or_fetch_event(): number;
+  ubrn_uniffi_matrix_sdk_ffi_checksum_method_room_load_or_fetch_event_json(): number;
   ubrn_uniffi_matrix_sdk_ffi_checksum_method_room_mark_as_fully_read_unchecked(): number;
   ubrn_uniffi_matrix_sdk_ffi_checksum_method_room_mark_as_read(): number;
   ubrn_uniffi_matrix_sdk_ffi_checksum_method_room_matrix_to_event_permalink(): number;

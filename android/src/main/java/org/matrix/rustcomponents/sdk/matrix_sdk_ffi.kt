@@ -2434,6 +2434,8 @@ external fun uniffi_matrix_sdk_ffi_checksum_method_room_load_composer_draft(
 ): Int
 external fun uniffi_matrix_sdk_ffi_checksum_method_room_load_or_fetch_event(
 ): Int
+external fun uniffi_matrix_sdk_ffi_checksum_method_room_load_or_fetch_event_json(
+): Int
 external fun uniffi_matrix_sdk_ffi_checksum_method_room_mark_as_fully_read_unchecked(
 ): Int
 external fun uniffi_matrix_sdk_ffi_checksum_method_room_mark_as_read(
@@ -3744,6 +3746,8 @@ external fun uniffi_matrix_sdk_ffi_fn_method_room_live_locations_observer(`ptr`:
 external fun uniffi_matrix_sdk_ffi_fn_method_room_load_composer_draft(`ptr`: Long,`threadRoot`: RustBuffer.ByValue,
 ): Long
 external fun uniffi_matrix_sdk_ffi_fn_method_room_load_or_fetch_event(`ptr`: Long,`eventId`: RustBuffer.ByValue,
+): Long
+external fun uniffi_matrix_sdk_ffi_fn_method_room_load_or_fetch_event_json(`ptr`: Long,`eventId`: RustBuffer.ByValue,
 ): Long
 external fun uniffi_matrix_sdk_ffi_fn_method_room_mark_as_fully_read_unchecked(`ptr`: Long,`eventId`: RustBuffer.ByValue,
 ): Long
@@ -16955,6 +16959,14 @@ public interface RoomInterface {
     suspend fun `loadOrFetchEvent`(`eventId`: kotlin.String): TimelineEvent
     
     /**
+     * Like `load_or_fetch_event`, but returns the event's JSON as the client
+     * holds it: decrypted when the event is encrypted. Lets an app read an
+     * event of a type this crate does not model (a custom type), as
+     * `TimelineEvent::content` has no payload for those.
+     */
+    suspend fun `loadOrFetchEventJson`(`eventId`: kotlin.String): kotlin.String
+    
+    /**
      * Mark a room as fully read, by attaching a read receipt to the provided
      * `event_id`.
      *
@@ -18335,6 +18347,33 @@ open class Room: Disposable, AutoCloseable, RoomInterface
         { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_u64(future) },
         // lift function
         { FfiConverterTypeTimelineEvent.lift(it) },
+        // Error FFI converter
+        ClientException.ErrorHandler,
+    )
+    }
+
+    
+    /**
+     * Like `load_or_fetch_event`, but returns the event's JSON as the client
+     * holds it: decrypted when the event is encrypted. Lets an app read an
+     * event of a type this crate does not model (a custom type), as
+     * `TimelineEvent::content` has no payload for those.
+     */
+    @Throws(ClientException::class)
+    @Suppress("ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE")
+    override suspend fun `loadOrFetchEventJson`(`eventId`: kotlin.String) : kotlin.String {
+        return uniffiRustCallAsync(
+        callWithHandle { uniffiHandle ->
+            UniffiLib.uniffi_matrix_sdk_ffi_fn_method_room_load_or_fetch_event_json(
+                uniffiHandle,
+                FfiConverterString.lower(`eventId`),
+            )
+        },
+        { future, callback, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_poll_rust_buffer(future, callback, continuation) },
+        { future, continuation -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_complete_rust_buffer(future, continuation) },
+        { future -> UniffiLib.ffi_matrix_sdk_ffi_rust_future_free_rust_buffer(future) },
+        // lift function
+        { FfiConverterString.lift(it) },
         // Error FFI converter
         ClientException.ErrorHandler,
     )

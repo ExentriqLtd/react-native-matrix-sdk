@@ -35750,6 +35750,16 @@ export interface RoomLike {
     asyncOpts_?: { signal: AbortSignal }
   ) /*throws*/ : Promise<TimelineEventLike>;
   /**
+   * Like `load_or_fetch_event`, but returns the event's JSON as the client
+   * holds it: decrypted when the event is encrypted. Lets an app read an
+   * event of a type this crate does not model (a custom type), as
+   * `TimelineEvent::content` has no payload for those.
+   */
+  loadOrFetchEventJson(
+    eventId: string,
+    asyncOpts_?: { signal: AbortSignal }
+  ) /*throws*/ : Promise<string>;
+  /**
    * Mark a room as fully read, by attaching a read receipt to the provided
    * `event_id`.
    *
@@ -37684,6 +37694,63 @@ export class Room extends UniffiAbstractObject implements RoomLike {
         /*liftFunc:*/ FfiConverterTypeTimelineEvent.lift.bind(
           FfiConverterTypeTimelineEvent
         ),
+        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+        /*asyncOpts:*/ asyncOpts_,
+        /*errorHandler:*/ FfiConverterTypeClientError.lift.bind(
+          FfiConverterTypeClientError
+        )
+      );
+    } catch (__error: any) {
+      if (uniffiIsDebug && __error instanceof Error) {
+        __error.stack = __stack;
+      }
+      throw __error;
+    }
+  }
+
+  /**
+   * Like `load_or_fetch_event`, but returns the event's JSON as the client
+   * holds it: decrypted when the event is encrypted. Lets an app read an
+   * event of a type this crate does not model (a custom type), as
+   * `TimelineEvent::content` has no payload for those.
+   */
+  async loadOrFetchEventJson(
+    eventId: string,
+    asyncOpts_?: { signal: AbortSignal }
+  ): Promise<string> /*throws*/ {
+    const __stack = uniffiIsDebug ? new Error().stack : undefined;
+    try {
+      return await uniffiRustCallAsync(
+        /*rustCaller:*/ uniffiCaller,
+        /*rustFutureFunc:*/ () => {
+          return nativeModule().ubrn_uniffi_matrix_sdk_ffi_fn_method_room_load_or_fetch_event_json(
+            uniffiTypeRoomObjectFactory.clonePointer(this),
+            FfiConverterString.lower(eventId, nativeModule().rustbuffer_alloc)
+          );
+        },
+        /*pollFunc:*/ nativeModule()
+          .ubrn_ffi_matrix_sdk_ffi_rust_future_poll_rust_buffer,
+        /*cancelFunc:*/ nativeModule()
+          .ubrn_ffi_matrix_sdk_ffi_rust_future_cancel_rust_buffer,
+        /*completeFunc:*/ nativeModule()
+          .ubrn_ffi_matrix_sdk_ffi_rust_future_complete_rust_buffer,
+        /*freeFunc:*/ nativeModule()
+          .ubrn_ffi_matrix_sdk_ffi_rust_future_free_rust_buffer,
+        // Async returns always go through the JS-side converter: the
+        // FFI symbol returns the future handle (u64), and the user-level
+        // RustBuffer comes back via the shared `rust_future_complete_*`
+        // export. The bytes the runtime hands back must be deserialized
+        // here using the per-callable return-type converter.
+        // Borrowed view over foreign memory: the call site owns the free,
+        // as on the sync paths. Unconditional — a no-op where buffers are
+        // already JS-owned.
+        /*liftFunc:*/ (__rb) => {
+          try {
+            return FfiConverterString.lift(__rb);
+          } finally {
+            nativeModule().rustbuffer_free(__rb);
+          }
+        },
         /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
         /*asyncOpts:*/ asyncOpts_,
         /*errorHandler:*/ FfiConverterTypeClientError.lift.bind(
@@ -75789,6 +75856,14 @@ function uniffiEnsureInitialized() {
   ) {
     throw new UniffiInternalError.ApiChecksumMismatch(
       'uniffi_matrix_sdk_ffi_checksum_method_room_load_or_fetch_event'
+    );
+  }
+  if (
+    nativeModule().ubrn_uniffi_matrix_sdk_ffi_checksum_method_room_load_or_fetch_event_json() !==
+    47167
+  ) {
+    throw new UniffiInternalError.ApiChecksumMismatch(
+      'uniffi_matrix_sdk_ffi_checksum_method_room_load_or_fetch_event_json'
     );
   }
   if (

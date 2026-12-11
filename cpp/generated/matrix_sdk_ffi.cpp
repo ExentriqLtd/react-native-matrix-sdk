@@ -1381,6 +1381,9 @@ uniffi_matrix_sdk_ffi_fn_method_room_live_locations_observer(
 /*handle*/ uint64_t uniffi_matrix_sdk_ffi_fn_method_room_load_or_fetch_event(
     /*handle*/ uint64_t ptr, RustBuffer event_id);
 /*handle*/ uint64_t
+uniffi_matrix_sdk_ffi_fn_method_room_load_or_fetch_event_json(
+    /*handle*/ uint64_t ptr, RustBuffer event_id);
+/*handle*/ uint64_t
 uniffi_matrix_sdk_ffi_fn_method_room_mark_as_fully_read_unchecked(
     /*handle*/ uint64_t ptr, RustBuffer event_id);
 /*handle*/ uint64_t uniffi_matrix_sdk_ffi_fn_method_room_mark_as_read(
@@ -2808,6 +2811,7 @@ uint16_t uniffi_matrix_sdk_ffi_checksum_method_room_leave();
 uint16_t uniffi_matrix_sdk_ffi_checksum_method_room_live_locations_observer();
 uint16_t uniffi_matrix_sdk_ffi_checksum_method_room_load_composer_draft();
 uint16_t uniffi_matrix_sdk_ffi_checksum_method_room_load_or_fetch_event();
+uint16_t uniffi_matrix_sdk_ffi_checksum_method_room_load_or_fetch_event_json();
 uint16_t
 uniffi_matrix_sdk_ffi_checksum_method_room_mark_as_fully_read_unchecked();
 uint16_t uniffi_matrix_sdk_ffi_checksum_method_room_mark_as_read();
@@ -29614,6 +29618,18 @@ NativeMatrixSdkFfi::NativeMatrixSdkFfi(
                 ->cpp_uniffi_matrix_sdk_ffi_fn_method_room_load_or_fetch_event(
                     rt, thisVal, args, count);
           });
+  props["ubrn_uniffi_matrix_sdk_ffi_fn_method_room_load_or_fetch_event_json"] =
+      jsi::Function::createFromHostFunction(
+          rt,
+          jsi::PropNameID::forAscii(rt, "ubrn_uniffi_matrix_sdk_ffi_fn_method_"
+                                        "room_load_or_fetch_event_json"),
+          2,
+          [this](jsi::Runtime &rt, const jsi::Value &thisVal,
+                 const jsi::Value *args, size_t count) -> jsi::Value {
+            return this
+                ->cpp_uniffi_matrix_sdk_ffi_fn_method_room_load_or_fetch_event_json(
+                    rt, thisVal, args, count);
+          });
   props["ubrn_uniffi_matrix_sdk_ffi_fn_method_room_mark_as_fully_read_"
         "unchecked"] = jsi::Function::createFromHostFunction(
       rt,
@@ -38400,6 +38416,18 @@ NativeMatrixSdkFfi::NativeMatrixSdkFfi(
                 ->cpp_uniffi_matrix_sdk_ffi_checksum_method_room_load_or_fetch_event(
                     rt, thisVal, args, count);
           });
+  props["ubrn_uniffi_matrix_sdk_ffi_checksum_method_room_load_or_fetch_event_"
+        "json"] = jsi::Function::createFromHostFunction(
+      rt,
+      jsi::PropNameID::forAscii(rt, "ubrn_uniffi_matrix_sdk_ffi_checksum_"
+                                    "method_room_load_or_fetch_event_json"),
+      0,
+      [this](jsi::Runtime &rt, const jsi::Value &thisVal,
+             const jsi::Value *args, size_t count) -> jsi::Value {
+        return this
+            ->cpp_uniffi_matrix_sdk_ffi_checksum_method_room_load_or_fetch_event_json(
+                rt, thisVal, args, count);
+      });
   props["ubrn_uniffi_matrix_sdk_ffi_checksum_method_room_mark_as_fully_read_"
         "unchecked"] = jsi::Function::createFromHostFunction(
       rt,
@@ -48950,6 +48978,19 @@ jsi::Value NativeMatrixSdkFfi::
                                                          value);
 }
 jsi::Value NativeMatrixSdkFfi::
+    cpp_uniffi_matrix_sdk_ffi_fn_method_room_load_or_fetch_event_json(
+        jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args,
+        size_t count) {
+  auto value = uniffi_matrix_sdk_ffi_fn_method_room_load_or_fetch_event_json(
+      uniffi_jsi::Bridging</*handle*/ uint64_t>::fromJs(rt, callInvoker,
+                                                        args[0]),
+      uniffi::matrix_sdk_ffi::Bridging<RustBuffer>::fromJs(rt, callInvoker,
+                                                           args[1]));
+
+  return uniffi_jsi::Bridging</*handle*/ uint64_t>::toJs(rt, callInvoker,
+                                                         value);
+}
+jsi::Value NativeMatrixSdkFfi::
     cpp_uniffi_matrix_sdk_ffi_fn_method_room_mark_as_fully_read_unchecked(
         jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args,
         size_t count) {
@@ -57767,6 +57808,15 @@ jsi::Value NativeMatrixSdkFfi::
         jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args,
         size_t count) {
   auto value = uniffi_matrix_sdk_ffi_checksum_method_room_load_or_fetch_event();
+
+  return uniffi_jsi::Bridging<uint16_t>::toJs(rt, callInvoker, value);
+}
+jsi::Value NativeMatrixSdkFfi::
+    cpp_uniffi_matrix_sdk_ffi_checksum_method_room_load_or_fetch_event_json(
+        jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args,
+        size_t count) {
+  auto value =
+      uniffi_matrix_sdk_ffi_checksum_method_room_load_or_fetch_event_json();
 
   return uniffi_jsi::Bridging<uint16_t>::toJs(rt, callInvoker, value);
 }
